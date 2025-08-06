@@ -1,16 +1,23 @@
 import React from 'react';
 import { Alert, Image, ImageSourcePropType, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-//ImageSourcePropType was imported instead of applying the 'any' type, as the original solution and tutorial recommended.0
+//ImageSourcePropType was imported instead of applying the 'any' type, as the original solution and tutorial recommended.
 
 import { login } from "@/app/lib/appwrite";
 import icons from '@/constants/icons';
 import images from '@/constants/images';
+import { Redirect } from 'expo-router';
+import { useGlobalContext } from './lib/global-provider';
 
 const SignIn = () => {
+
+    const { refetch, loading, isLoggedIn } = useGlobalContext();
+
+    if(!loading && isLoggedIn) return <Redirect href="/" />
+
     const handleLogin = async () => {
         const result = await login();
         if (result) {
-            console.log("Login successful");
+            refetch();
         } else {
             Alert.alert("Login failed");
         }

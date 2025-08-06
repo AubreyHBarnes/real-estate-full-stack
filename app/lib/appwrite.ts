@@ -57,8 +57,10 @@ export async function login() {
 export async function logout() {
     try {
         await account.deleteSession("current");
+        return true;
     } catch (error) {
-        console.error(error)
+        console.error(error);
+        return false;
     }
 }
 
