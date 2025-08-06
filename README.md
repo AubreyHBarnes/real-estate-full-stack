@@ -1,3 +1,5 @@
+This project is being completed while following [this tutorial](https://www.youtube.com/watch?v=CzJQEstIiEI) by JS Mastery. Be mindful that the latest version of Expo Go is 53 as of Aug. 2nd 2025, and the code from the tutorial is version 52. That has caused some heartache that I overcame.
+
 # Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
